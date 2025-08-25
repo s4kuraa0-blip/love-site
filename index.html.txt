@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Для моего котёночка 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      font-family: "Segoe UI", Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      overflow: hidden;
+      color: #fff;
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+    }
+    p {
+      max-width: 800px;
+      font-size: 1.3em;
+      line-height: 1.6;
+      margin: 15px auto;
+      opacity: 0;
+      animation: fadeIn 2s forwards;
+    }
+    p:nth-child(2) { animation-delay: 1s; }
+    p:nth-child(3) { animation-delay: 3s; }
+    p:nth-child(4) { animation-delay: 5s; }
+    p:nth-child(5) { animation-delay: 7s; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Падающие сердечки */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: rgba(255, 0, 100, 0.8);
+      font-size: 20px;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Для моего любимого котёночка 💕</h1>
+
+  <p>Мой любимый котёночек, я правда люблю тебя, и никогда не брошу, я всегда буду рядом, я всегда буду любить тебя.</p>
+  <p>Мне нравится в тебе всё: твои прекрасные глазки, губки и, конечно же, твоё тело 😘</p>
+  <p>Мне нравится, когда ты меня обнимаешь и целуешь, мне нравится всё, что ты делаешь. Для меня ты в принципе идеален.</p>
+  <p>Да, я совершила ошибки, но я не смогла уйти, потому что я люблю тебя безумно сильно. Я не смогу без тебя, и надеюсь, что ты всё ещё также сильно любишь меня.</p>
+  <p>Ты очень важен для меня. Ты никогда не был и не будешь «запасным вариантом». Ты — мой любимый котёночек. Прошу, поверь мне, пожалуйста ❤️</p>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerText = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 5000);
+    }
+    setInterval(createHeart, 400);
+  </script>
+</body>
+</html>
